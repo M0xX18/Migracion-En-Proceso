@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIGRACIÓN - DVD Bounce</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #000;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #pantalla {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    background: #000;
+  }
+
+  #logo {
+    position: absolute;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(60px, 10vw, 130px);
+    letter-spacing: 10px;
+    user-select: none;
+    white-space: nowrap;
+    /* color se cambia por JS */
+    text-shadow: 0 0 30px currentColor;
+    transition: color 0.1s;
+    line-height: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  #logo .sub {
+    font-size: 0.28em;
+    letter-spacing: 20px;
+    opacity: 0.75;
+    text-shadow: none;
+  }
+
+  /* Efecto flash en esquina */
+  #flash {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: white;
+    z-index: 10;
+  }
+
+  .corner-hit {
+    animation: flash-anim 0.15s ease-out;
+  }
+
+  @keyframes flash-anim {
+    0% { opacity: 0.45; }
+    100% { opacity: 0; }
+  }
+
+  /* Pequeño contador de esquinas */
+  #counter {
+    position: fixed;
+    bottom: 20px;
+    right: 24px;
+    color: #333;
+    font-family: 'Bebas Neue', monospace;
+    font-size: 14px;
+    letter-spacing: 3px;
+    z-index: 20;
+  }
+</style>
+</head>
+<body>
+  <div id="pantalla">
+    <div id="logo">
+      MIGRACIÓN
+      <span class="sub">EN PROCESO</span>
+    </div>
+  </div>
+  <div id="flash"></div>
+  <div id="counter">ESQUINAS: 0</div>
+
+<script>
+  const logo = document.getElementById('logo');
+  const flash = document.getElementById('flash');
+  const counter = document.getElementById('counter');
+
+  const colors = [
+    '#FF3B3B', // rojo
+    '#FFD700', // amarillo
+    '#00E5FF', // cyan
+    '#76FF03', // verde
+    '#FF6EC7', // rosa
+    '#FF9100', // naranja
+    '#B388FF', // violeta
+    '#00E676', // verde neón
+    '#40C4FF', // azul claro
+    '#FF4081', // magenta
+  ];
+
+  let colorIdx = 0;
+  let cornerCount = 0;
+
+  // Posición inicial centrada
+  let x = 0, y = 0;
+  let vx = 2.8, vy = 2.2;
+
+  function applyColor() {
+    const c = colors[colorIdx % colors.length];
+    logo.style.color = c;
+    logo.style.textShadow = `0 0 40px ${c}88, 0 0 80px ${c}44`;
+  }
+
+  applyColor();
+
+  function triggerFlash() {
+    flash.classList.remove('corner-hit');
+    void flash.offsetWidth;
+    flash.classList.add('corner-hit');
+    cornerCount++;
+    counter.textContent = `ESQUINAS: ${cornerCount}`;
+    if (cornerCount >= 10) {
+      counter.style.color = '#FFD700';
+    }
+  }
+
+  let hitX = false, hitY = false;
+  let lastTime = null;
+  const speed = 220; // px/s
+
+  function animate(ts) {
+    if (!lastTime) lastTime = ts;
+    const dt = (ts - lastTime) / 1000;
+    lastTime = ts;
+
+    const W = window.innerWidth;
+    const H = window.innerHeight;
+    const lw = logo.offsetWidth;
+    const lh = logo.offsetHeight;
+
+    x += vx * speed * dt;
+    y += vy * speed * dt;
+
+    let cornerHit = false;
+    let bounced = false;
+
+    if (x + lw >= W) { x = W - lw; vx = -Math.abs(vx); bounced = true; hitX = true; }
+    else if (x <= 0) { x = 0; vx = Math.abs(vx); bounced = true; hitX = true; }
+    else { hitX = false; }
+
+    if (y + lh >= H) { y = H - lh; vy = -Math.abs(vy); bounced = true; hitY = true; }
+    else if (y <= 0) { y = 0; vy = Math.abs(vy); bounced = true; hitY = true; }
+    else { hitY = false; }
+
+    // Cambiar color al rebotar
+    if (bounced) {
+      colorIdx++;
+      applyColor();
+
+      // Si rebota en esquina (ambos ejes al mismo tiempo, con tolerancia)
+      if (hitX && hitY) {
+        cornerHit = true;
+      }
+
+      if (cornerHit) {
+        triggerFlash();
+      }
+    }
+
+    logo.style.left = x + 'px';
+    logo.style.top = y + 'px';
+
+    requestAnimationFrame(animate);
+  }
+
+  // Iniciar en posición aleatoria
+  window.addEventListener('load', () => {
+    const W = window.innerWidth;
+    const H = window.innerHeight;
+    x = Math.random() * (W - logo.offsetWidth);
+    y = Math.random() * (H - logo.offsetHeight);
+    logo.style.left = x + 'px';
+    logo.style.top = y + 'px';
+
+    // Velocidad aleatoria dirección
+    vx = (Math.random() > 0.5 ? 1 : -1) * (0.8 + Math.random() * 0.4);
+    vy = (Math.random() > 0.5 ? 1 : -1) * (0.6 + Math.random() * 0.4);
+
+    requestAnimationFrame(animate);
+  });
+</script>
+</body>
+</html>

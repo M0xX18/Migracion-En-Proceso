@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cartel - No Tocar</title>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Bebas+Neue&family=Oswald:wght@700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #1a1a1a;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+  }
+
+  .cartel {
+    width: 900px;
+    min-height: 620px;
+    background: #FFD700;
+    border: 18px solid #1a1a1a;
+    outline: 8px solid #FFD700;
+    outline-offset: 8px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 60px;
+    box-shadow: 0 0 0 20px #1a1a1a, 0 30px 80px rgba(0,0,0,0.7);
+    overflow: hidden;
+  }
+
+  /* Rayas diagonales de advertencia */
+  .cartel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 30px,
+      rgba(0,0,0,0.07) 30px,
+      rgba(0,0,0,0.07) 60px
+    );
+    pointer-events: none;
+  }
+
+  /* Esquinas decorativas */
+  .corner {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border-color: #1a1a1a;
+    border-style: solid;
+  }
+  .corner.tl { top: 14px; left: 14px; border-width: 6px 0 0 6px; }
+  .corner.tr { top: 14px; right: 14px; border-width: 6px 6px 0 0; }
+  .corner.bl { bottom: 14px; left: 14px; border-width: 0 0 6px 6px; }
+  .corner.br { bottom: 14px; right: 14px; border-width: 0 6px 6px 0; }
+
+  .icono-warn {
+    font-size: 90px;
+    line-height: 1;
+    margin-bottom: 10px;
+    filter: drop-shadow(4px 4px 0 rgba(0,0,0,0.3));
+    animation: pulse-warn 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-warn {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+  }
+
+  .linea-roja {
+    width: 100%;
+    height: 14px;
+    background: #D00000;
+    margin: 18px 0;
+    position: relative;
+    box-shadow: 0 4px 0 #8B0000;
+  }
+
+  .titulo-principal {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 92px;
+    color: #D00000;
+    text-align: center;
+    line-height: 0.9;
+    letter-spacing: -2px;
+    text-shadow:
+      5px 5px 0 #8B0000,
+      -2px -2px 0 #1a1a1a;
+    position: relative;
+    z-index: 1;
+  }
+
+  .subtitulo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 58px;
+    color: #1a1a1a;
+    text-align: center;
+    letter-spacing: 4px;
+    margin-top: 6px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .badge-proceso {
+    background: #D00000;
+    color: #FFD700;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    letter-spacing: 8px;
+    padding: 12px 50px;
+    margin-top: 22px;
+    position: relative;
+    z-index: 1;
+    box-shadow: 6px 6px 0 #8B0000;
+    border: 3px solid #1a1a1a;
+  }
+
+  .badge-proceso::before,
+  .badge-proceso::after {
+    content: '◆';
+    margin: 0 12px;
+    opacity: 0.7;
+  }
+
+  .dots-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .dot {
+    width: 14px;
+    height: 14px;
+    background: #1a1a1a;
+    border-radius: 50%;
+    animation: blink-dot 1.4s ease-in-out infinite;
+  }
+  .dot:nth-child(2) { animation-delay: 0.2s; }
+  .dot:nth-child(3) { animation-delay: 0.4s; }
+  .dot:nth-child(4) { animation-delay: 0.6s; }
+  .dot:nth-child(5) { animation-delay: 0.8s; }
+
+  @keyframes blink-dot {
+    0%, 80%, 100% { opacity: 0.2; transform: scale(0.8); }
+    40% { opacity: 1; transform: scale(1.2); }
+  }
+</style>
+</head>
+<body>
+  <div class="cartel">
+    <div class="corner tl"></div>
+    <div class="corner tr"></div>
+    <div class="corner bl"></div>
+    <div class="corner br"></div>
+
+    <div class="icono-warn">⚠️</div>
+
+    <div class="linea-roja"></div>
+
+    <div class="titulo-principal">NO MIRAR<br>NO TOCAR</div>
+    <div class="subtitulo">— ZONA RESTRINGIDA —</div>
+
+    <div class="linea-roja"></div>
+
+    <div class="badge-proceso">MIGRACIÓN EN PROCESO</div>
+
+    <div class="dots-row">
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+  </div>
+</body>
+</html>
